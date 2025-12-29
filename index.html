@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Level Up Your Game</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Sans+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --red: #E31C25;
+            --red-dark: #B8151C;
+            --black: #0A0A0A;
+            --off-black: #1A1A1A;
+            --off-black-2: #131313;
+            --white: #FFFFFF;
+            --off-white: #F5F5F5;
+            --gray: #888888;
+            --gray-dark: #555555;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Source Sans Pro', sans-serif;
+            background: var(--black);
+            color: var(--white);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 60px 24px;
+            position: relative;
+            background: var(--black);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(ellipse at 50% 40%, rgba(227, 28, 37, 0.15) 0%, transparent 55%);
+            pointer-events: none;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.025;
+            pointer-events: none;
+        }
+
+        .hero-levels {
+            display: flex;
+            align-items: flex-end;
+            gap: 8px;
+            margin-bottom: 34px;
+            position: relative;
+            z-index: 1;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        .hero-levels .bar {
+            width: 20px;
+            background: var(--red);
+            border-radius: 4px 4px 0 0;
+        }
+
+        .hero-levels .bar:nth-child(1) { height: 25px; opacity: 0.4; }
+        .hero-levels .bar:nth-child(2) { height: 40px; opacity: 0.6; }
+        .hero-levels .bar:nth-child(3) { height: 55px; opacity: 0.8; }
+        .hero-levels .bar:nth-child(4) { height: 70px; opacity: 1; animation: pulse-bar 2s ease-in-out infinite; }
+
+        .hero h1 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(52px, 12vw, 130px);
+            line-height: 0.88;
+            letter-spacing: 3px;
+            margin-bottom: 28px;
+            position: relative;
+            z-index: 1;
+            animation: slideUp 0.7s ease-out 0.1s backwards;
+        }
+
+        .hero h1 .accent {
+            color: var(--red);
+        }
+
+        .hero-sub {
+            font-size: 20px;
+            color: var(--gray);
+            max-width: 500px;
+            position: relative;
+            z-index: 1;
+            animation: fadeIn 0.9s ease-out 0.25s backwards;
+        }
+
+        .scroll-cue {
+            position: absolute;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2.5s infinite;
+        }
+
+        .scroll-cue .arrow {
+            width: 28px;
+            height: 28px;
+            border-right: 2px solid var(--red);
+            border-bottom: 2px solid var(--red);
+            transform: rotate(45deg);
+            opacity: 0.6;
+        }
+
+        /* Content */
+        .content {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .intro {
+            padding: 100px 0 90px;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .intro p {
+            font-size: 21px;
+            color: var(--off-white);
+            margin-bottom: 24px;
+        }
+
+        .intro p:first-child::first-letter {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 85px;
+            float: left;
+            line-height: 0.68;
+            margin-right: 16px;
+            margin-top: 16px;
+            color: var(--red);
+        }
+
+        /* Level Sections */
+        .level {
+            padding: 100px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+            position: relative;
+        }
+
+        .level-bg {
+            position: absolute;
+            top: 50px;
+            right: -10px;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 280px;
+            line-height: 0.7;
+            color: var(--off-black);
+            opacity: 0.5;
+            z-index: 0;
+            user-select: none;
+        }
+
+        .level-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .level-header {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            margin-bottom: 16px;
+        }
+
+        .level-badge {
+            background: var(--red);
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .level-badge .icon {
+            font-size: 18px;
+        }
+
+        .level-badge span {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 16px;
+            letter-spacing: 3px;
+            color: var(--white);
+        }
+
+        .level h2 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 46px;
+            letter-spacing: 1px;
+            line-height: 0.96;
+            margin-bottom: 28px;
+        }
+
+        .level > p {
+            font-size: 18px;
+            color: var(--off-white);
+            margin-bottom: 22px;
+        }
+
+        .level strong {
+            color: var(--white);
+            font-weight: 700;
+        }
+
+        .level em {
+            color: var(--red);
+            font-style: normal;
+            font-weight: 600;
+        }
+
+        /* Upgrade Box */
+        .upgrade-box {
+            background: var(--off-black);
+            margin-top: 36px;
+            overflow: hidden;
+        }
+
+        .upgrade-header {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: var(--off-black-2);
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .upgrade-header h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 11px;
+            letter-spacing: 3px;
+            padding: 14px 22px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .upgrade-header h3.before {
+            color: var(--gray);
+            border-right: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .upgrade-header h3.after {
+            color: var(--red);
+        }
+
+        .upgrade-body {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .upgrade-side {
+            padding: 22px;
+        }
+
+        .upgrade-side.before {
+            border-right: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .upgrade-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .upgrade-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .upgrade-item .icon {
+            font-size: 14px;
+            margin-top: 3px;
+        }
+
+        .upgrade-item p {
+            font-size: 15px;
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        .upgrade-side.before .icon {
+            color: var(--gray);
+        }
+
+        .upgrade-side.before p {
+            color: var(--gray);
+        }
+
+        .upgrade-side.after .icon {
+            color: var(--red);
+        }
+
+        .upgrade-side.after p {
+            color: var(--off-white);
+        }
+
+        /* Action Box */
+        .action-box {
+            background: rgba(227, 28, 37, 0.08);
+            border: 1px solid rgba(227, 28, 37, 0.2);
+            padding: 26px 28px;
+            margin-top: 24px;
+        }
+
+        .action-box h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 12px;
+            letter-spacing: 3px;
+            color: var(--red);
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .action-box h3::before {
+            content: '⚡';
+        }
+
+        .action-box p {
+            margin: 0;
+            font-size: 16px;
+            color: var(--off-white);
+        }
+
+        /* Progress Bar */
+        .progress-section {
+            padding: 70px 0;
+            text-align: center;
+        }
+
+        .progress-section h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 16px;
+            letter-spacing: 4px;
+            color: var(--gray);
+            margin-bottom: 24px;
+        }
+
+        .progress-bar {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .progress-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .progress-step .dot {
+            width: 50px;
+            height: 50px;
+            background: var(--off-black);
+            border: 2px solid var(--gray-dark);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 18px;
+            color: var(--gray);
+            transition: all 0.3s ease;
+        }
+
+        .progress-step.active .dot {
+            background: var(--red);
+            border-color: var(--red);
+            color: var(--white);
+        }
+
+        .progress-step .label {
+            font-size: 10px;
+            letter-spacing: 2px;
+            color: var(--gray-dark);
+        }
+
+        .progress-step.active .label {
+            color: var(--red);
+        }
+
+        .progress-line {
+            width: 40px;
+            height: 2px;
+            background: var(--gray-dark);
+            margin-bottom: 30px;
+        }
+
+        .progress-line.active {
+            background: var(--red);
+        }
+
+        /* Bottom Block */
+        .bottom-block {
+            background: var(--red);
+            padding: 85px 50px;
+            margin: 80px -24px 0;
+            text-align: center;
+            position: relative;
+        }
+
+        .bottom-block::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.05;
+            pointer-events: none;
+        }
+
+        .bottom-block p {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--white);
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 45px 24px;
+            border-top: 1px solid rgba(255,255,255,0.06);
+            color: var(--gray-dark);
+            font-size: 12px;
+            letter-spacing: 2px;
+        }
+
+        /* Animations */
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(10px); }
+        }
+
+        @keyframes pulse-bar {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .level-bg {
+                font-size: 160px;
+                top: 80px;
+            }
+            
+            .upgrade-header,
+            .upgrade-body {
+                grid-template-columns: 1fr;
+            }
+            
+            .upgrade-header h3.before,
+            .upgrade-side.before {
+                border-right: none;
+                border-bottom: 1px solid rgba(255,255,255,0.06);
+            }
+            
+            .progress-bar {
+                flex-wrap: wrap;
+                gap: 8px;
+            }
+            
+            .progress-line {
+                width: 20px;
+            }
+            
+            .bottom-block {
+                padding: 60px 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <section class="hero">
+        <div class="hero-levels">
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+        </div>
+        <h1><span class="accent">LEVEL UP</span><br>YOUR GAME</h1>
+        <p class="hero-sub">Four upgrades that transform how women experience you. Each level builds on the last. Master all four and become unstoppable.</p>
+        <div class="scroll-cue">
+            <div class="arrow"></div>
+        </div>
+    </section>
+
+    <div class="content">
+
+        <section class="intro">
+            <p>Your "game" isn't fixed. It's a skill set—and like any skill set, it can be upgraded. Most men stay stuck at level one their entire lives, wondering why nothing changes. The men who get results are the ones who consciously level up.</p>
+            <p>Here are four upgrades that build on each other. Start where you are. Work through each one. By the time you reach level four, you won't recognize the man you used to be.</p>
+        </section>
+
+        <section class="level">
+            <div class="level-bg">01</div>
+            <div class="level-content">
+                <div class="level-header">
+                    <div class="level-badge">
+                        <span class="icon">▸</span>
+                        <span>LEVEL 01</span>
+                    </div>
+                </div>
+                <h2>STOP SEEKING APPROVAL</h2>
+                <p>This is where most men are stuck—constantly looking for signs that she likes them, adjusting their behavior to get validation, seeking permission to exist. <strong>Approval-seeking is the foundation of weak game. It must be eliminated first.</strong></p>
+                <p>When you seek approval, you communicate that your value depends on her response. <em>That neediness is repulsive at a primal level.</em> Level one is learning to be okay regardless of whether she approves or not.</p>
+                <div class="upgrade-box">
+                    <div class="upgrade-header">
+                        <h3 class="before">✕ BEFORE</h3>
+                        <h3 class="after">✓ AFTER</h3>
+                    </div>
+                    <div class="upgrade-body">
+                        <div class="upgrade-side before">
+                            <div class="upgrade-item">
+                                <span class="icon">•</span>
+                                <p>Constantly checking if she's enjoying herself</p>
+                            </div>
+                            <div class="upgrade-item">
+                                <span class="icon">•</span>
+                                <p>Changing opinions to match hers</p>
+                            </div>
+                            <div class="upgrade-item">
+                                <span class="icon">•</span>
+                                <p>Over-explaining and justifying yourself</p>
+                            </div>
+                        </div>
+                        <div class="upgrade-side after">
+                            <div class="upgrade-item">
+                                <span class="icon">•</span>
+                                <p>Assuming she's enjoying herself—because you are</p>
+                            </div>
+                            <div class="upgrade-item">
+                                <span class="icon">•</span>
+                                <p>Having opinions and sharing them freely</p>
+                            </div>
+                            <div class="upgrade-item">
+                                <span class="icon">•</span>
+                                <p>Stating things once without needing agreement</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="action-box">
+                    <h3>LEVEL UP ACTION</h3>
+                    <p>For one week, make zero efforts to check if she approves. Don't ask "Is this okay?" Don't look for validation. State your opinions. Make your moves. Let her reaction be whatever it is—and be fine either way.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="level">
+            <div class="level-bg">02</div>
+            <div class="level-content">
+                <div class="level-header">
+                    <div class="level-badge">
+                        <span class="icon">▸▸</span>
+                        <span>LEVEL 02</span>
+                    </div>
+                </div>
+                <h2>LEAD EVERY INTERACTION</h2>
+                <p>Once you've stopped seeking approval, the next level is taking charge. <strong>Women are attracted to men who lead—who make decisions, take initiative, and move things forward without asking permission.</strong></p>
+                <p>Leading isn't about being controlling. It's about having a direction and inviting her along. <em>You propose plans. You make decisions. You escalate when appropriate.</em> She can always say no—but you're the one moving things forward.</p>
+                <div class="upgrade-box">
+                    <div class="upgrade-header">
+                        <h3 class="before">✕ BEFORE</h3>
+                        <h3 class="after">✓ AFTER</h3>
+                    </div>
+                    <div class="upgrade-body">
+                        <div class="upgrade-side before">
+                            <div class="upgrade-item">
+                                <span class="icon">•</span>
+                                <p>"What do you want to do?"</p>
+                            </div>
+                            <div class="upgrade-item">
+                                <span class="icon">•</span>
+                                <p>Waiting for her to make the first move</p>
+                            </div>
+                            <div class="upgrade-item">
+                                <span class="icon">•</span>
+                                <p>Going along with whatever she suggests</p>
+                            </div>
+                        </div>
+                        <div class="upgrade-side after">
+                            <div class="upgrade-item">
+                                <span class="icon">•</span>
+                                <p>"I'm taking you to this place Thursday."</p>
+                            </div>
+                            <div class="upgrade-item">
+                                <span class="icon">•</span>
+                                <p>Initiating touch, escalation, and plans</p>
+                            </div>
+                            <div class="upgrade-item">
+                                <span class="icon">•</span>
+                                <p>Having a plan and executing it confidently</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="action-box">
+                    <h3>LEVEL UP ACTION</h3>
+                    <p>For your next three interactions, make every decision. Don't ask where she wants to go—tell her where you're going. Don't wait for signals—create them. Be the one who moves everything forward.</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="progress-section">
+            <h3>YOUR PROGRESSION</h3>
+            <div class="progress-bar">
+                <div class="progress-step active">
+                    <div class="dot">01</div>
+                    <span class="label">APPROVAL</span>
+                </div>
+                <div class="progress-line active"></div>
+                <div class="progress-step active">
+                    <div class="dot">02</div>
+                    <span class="label">LEADING</span>
+                </div>
+                <div class="progress-line"></div>
+                <div class="progress-step">
+                    <div class="dot">03</div>
+                    <span class="label">TENSION</span>
+                </div>
+                <div class="progress-line"></div>
+                <div class="progress-step">
+                    <div class="dot">04</div>
+                    <span class="label">MASTERY</span>
+                </div>
+            </div>
+        </div>
+
+        <section class="level">
+            <div class="level-bg">03</div>
+            <div class="level-content">
+                <div class="level-header">
+                    <div class="level-badge">
+                        <span class="icon">▸▸▸</span>
+                        <span>LEVEL 03</span>
+                    </div>
+                </div>
+                <h2>CREATE AND HOLD TENSION</h2>
+                <p>Most men avoid tension—they rush to fill silences, resolve ambiguity, and eliminate discomfort. <strong>But tension is where attraction lives. Level three is learning to create it intentionally and hold it without flinching.</strong></p>
+                <p>Sexual tension. Playful tension. Uncertainty. These create emotional spikes that pleasant conversation never could. <em>The pause before you kiss. The tease that makes her wonder. The question you don't answer.</em> Master this and you become magnetic.</p>
+                <div class="upgrade-box">
+                    <div class="upgrade-header">
+                        <h3 class="before">✕ BEFORE</h3>
+                        <h3 class="after">✓ AFTER</h3>
+                    </div>
+                    <div class="upgrade-body">
+                        <div class="upgrade-side before">
+                            <div class="upgrade-item">
+                                <span class="icon">•</span>
+                                <p>Filling every silence with nervous chatter</p>
+                            </div>
+                            <div class="upgrade-item">
+                                <span class="icon">•</span>
+                                <p>Rushing to kiss to "get it over with"</p>
+                            </div>
+                            <div class="upgrade-item">
+                                <span class="icon">•</span>
+                                <p>Explaining everything clearly—no mystery</p>
+                            </div>
+                        </div>
+                        <div class="upgrade-side after">
+                            <div class="upgrade-item">
+                                <span class="icon">•</span>
+                                <p>Letting silences breathe while holding eye contact</p>
+                            </div>
+                            <div class="upgrade-item">
+                                <span class="icon">•</span>
+                                <p>Getting close enough to kiss—then pulling back</p>
+                            </div>
+                            <div class="upgrade-item">
+                                <span class="icon">•</span>
+                                <p>Leaving questions unanswered, threads hanging</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="action-box">
+                    <h3>LEVEL UP ACTION</h3>
+                    <p>Practice holding eye contact two seconds longer than comfortable. Create a pause before you respond to questions. Almost make a move—then stop. Get comfortable with the electricity that uncertainty creates.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="level">
+            <div class="level-bg">04</div>
+            <div class="level-content">
+                <div class="level-header">
+                    <div class="level-badge">
+                        <span class="icon">★</span>
+                        <span>LEVEL 04</span>
+                    </div>
+                </div>
+                <h2>EMBODY OUTCOME INDEPENDENCE</h2>
+                <p>The final level. You want her—but you don't need her. You're fully invested in the interaction—but detached from any specific outcome. <strong>This is the ultimate attractive state: genuine desire without desperation.</strong></p>
+                <p>Outcome independence means your sense of self doesn't ride on her response. You can be rejected and be fine. You can walk away and be fine. <em>That security is magnetic because it's so rare.</em> Most men need something from her. You don't.</p>
+                <div class="upgrade-box">
+                    <div class="upgrade-header">
+                        <h3 class="before">✕ BEFORE</h3>
+                        <h3 class="after">✓ AFTER</h3>
+                    </div>
+                    <div class="upgrade-body">
+                        <div class="upgrade-side before">
+                            <div class="upgrade-item">
+                                <span class="icon">•</span>
+                                <p>Mood depends on how she responds</p>
+                            </div>
+                            <div class="upgrade-item">
+                                <span class="icon">•</span>
+                                <p>Afraid to make moves that might get rejected</p>
+                            </div>
+                            <div class="upgrade-item">
+                                <span class="icon">•</span>
+                                <p>Over-investing to try to "lock it down"</p>
+                            </div>
+                        </div>
+                        <div class="upgrade-side after">
+                            <div class="upgrade-item">
+                                <span class="icon">•</span>
+                                <p>Having a great time regardless of outcome</p>
+                            </div>
+                            <div class="upgrade-item">
+                                <span class="icon">•</span>
+                                <p>Taking risks because rejection doesn't threaten identity</p>
+                            </div>
+                            <div class="upgrade-item">
+                                <span class="icon">•</span>
+                                <p>Matching her investment—never exceeding it</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="action-box">
+                    <h3>LEVEL UP ACTION</h3>
+                    <p>Before your next interaction, genuinely accept that it might go nowhere—and decide to enjoy it anyway. Make bold moves without attachment to results. Practice being completely okay with any outcome. That's when you become truly free.</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="bottom-block">
+            <p>Four levels. Each one builds on the last. Stop seeking approval. Start leading. Create tension. Embody outcome independence. Work through these in order and you won't just level up your game—you'll become the kind of man who doesn't need "game" at all. You'll just be attractive by default.</p>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>© 2025 ALL RIGHTS RESERVED</p>
+    </footer>
+
+</body>
+</html>
